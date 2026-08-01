@@ -1,0 +1,432 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   SILVER METAL — design tokens
+   Dark-only. Deep blacks + a brushed-chrome silver ramp.
+   ========================================================================== */
+
+@theme {
+  /* Surfaces — deepest to lightest */
+  --color-void: #0a0a0a;
+  --color-carbon: #111113;
+  --color-graphite: #1a1a1d;
+  --color-steel: #242428;
+
+  /* Silver ramp */
+  --color-silver-50: #f5f5f7;
+  --color-silver-100: #e5e7eb;
+  --color-silver-200: #c8ccd2;
+  --color-silver-300: #a1a7b0;
+  --color-silver-400: #8a9099;
+  --color-silver-500: #6b7280;
+  --color-silver-600: #4a4d52;
+  --color-silver-700: #35383d;
+  --color-silver-800: #242629;
+  --color-silver-900: #17181a;
+
+  /* Ember ramp — matte burnt orange, deliberately desaturated so it reads as
+     scorched metal next to the silver rather than as a safety cone. The core
+     is 500; everything else is derived from it. */
+  --color-ember-300: #f0a186;
+  --color-ember-400: #e87d5c;
+  --color-ember-500: #d9603f;
+  --color-ember-600: #b44a2e;
+  --color-ember-700: #8a3520;
+  --color-ember-900: #4a1c11;
+
+  /* Motion */
+  --ease-metal: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-shimmer: shimmer 6s linear infinite;
+  --animate-float-slow: float-slow 7s ease-in-out infinite;
+
+  @keyframes shimmer {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 200% 50%;
+    }
+  }
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* One family throughout — body and headings resolve to the same variable. */
+  --font-sans: var(--font-display);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-display);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Single palette — the site is dark by design, so :root and .dark agree. */
+:root,
+.dark {
+  --radius: 0.75rem;
+
+  --background: #0a0a0a;
+  --foreground: #e8e9ec;
+
+  --card: rgba(255, 255, 255, 0.028);
+  --card-foreground: #e8e9ec;
+
+  --popover: #111113;
+  --popover-foreground: #e8e9ec;
+
+  --primary: #f5f5f7;
+  --primary-foreground: #0a0a0a;
+
+  --secondary: rgba(255, 255, 255, 0.06);
+  --secondary-foreground: #e8e9ec;
+
+  --muted: rgba(255, 255, 255, 0.05);
+  --muted-foreground: #8a9099;
+
+  --accent: rgba(255, 255, 255, 0.08);
+  --accent-foreground: #f5f5f7;
+
+  --destructive: oklch(0.704 0.191 22.216);
+
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: rgba(255, 255, 255, 0.28);
+
+  /* The brushed-chrome gradient. Light/dark/light banding on a diagonal is
+     what separates "metal" from "flat grey". Reused by .text-metal/.bg-metal. */
+  --metal-gradient: linear-gradient(
+    135deg,
+    #f5f5f7 0%,
+    #9ca3af 26%,
+    #ffffff 42%,
+    #6b7280 58%,
+    #e5e7eb 74%,
+    #8a9099 100%
+  );
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    min-width: 0;
+  }
+
+  html {
+    @apply font-sans;
+    background-color: var(--color-void);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* Wide content scrolls inside its own container; the page never does. */
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(245, 245, 247, 0.85);
+    color: #0a0a0a;
+  }
+
+  /* Silver scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #35383d, #17181a);
+    border-radius: 999px;
+    border: 2px solid #0a0a0a;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #4a4d52, #242629);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ==========================================================================
+   Lenis — required so the smooth-scroll RAF loop owns scrolling
+   ========================================================================== */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Metal utilities
+   ========================================================================== */
+
+@utility text-metal {
+  background-image: var(--metal-gradient);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Animated variant — the highlight band drifts across the letterforms. */
+@utility text-metal-shine {
+  background-image: var(--metal-gradient);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: var(--animate-shimmer);
+}
+
+/* The [bracketed] run in a heading, filled ember instead of the metal gradient.
+
+   -webkit-text-fill-color is the load-bearing line, not `color`: the ancestor's
+   text-metal sets it to transparent so the gradient shows through the glyphs,
+   and it inherits and beats `color` outright in Chrome and Safari. Restoring it
+   to currentColor is the same fix the stat suffix in About uses. */
+@utility accent-ember {
+  color: var(--color-ember-400);
+  -webkit-text-fill-color: currentColor;
+}
+
+@utility bg-metal {
+  background-image: var(--metal-gradient);
+  background-size: 200% auto;
+}
+
+/* Frosted panel with an inset top highlight so the edge catches light. */
+@utility glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 20px 60px -20px rgba(0, 0, 0, 0.9);
+}
+
+@utility glass-strong {
+  background: rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 24px 70px -24px rgba(0, 0, 0, 0.95);
+}
+
+/* Hairline conic ring that lights up on hover. Masked to 1px so it reads as a
+   rim of light rather than a filled border. */
+@utility border-glow {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(
+      from 180deg,
+      transparent 0deg,
+      rgba(255, 255, 255, 0.5) 60deg,
+      transparent 140deg,
+      transparent 220deg,
+      rgba(255, 255, 255, 0.32) 300deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-metal);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Diagonal sheen that sweeps across a card on hover. */
+@utility sheen {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.14) 48%,
+      transparent 62%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.9s var(--ease-metal);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  &:hover::before {
+    transform: translateX(120%);
+  }
+}
+
+/* Warm counterpart to glow-radial — the bloom behind the portrait ring. */
+@utility glow-ember {
+  background: radial-gradient(
+    circle at center,
+    rgba(217, 96, 63, 0.34) 0%,
+    rgba(180, 74, 46, 0.14) 42%,
+    transparent 70%
+  );
+}
+
+/* glass-strong on the ember ramp, for elements sitting over the warm bloom. */
+@utility glass-ember {
+  background: rgba(217, 96, 63, 0.07);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(232, 125, 92, 0.22);
+  box-shadow:
+    inset 0 1px 0 0 rgba(240, 161, 134, 0.16),
+    0 24px 70px -24px rgba(0, 0, 0, 0.95);
+}
+
+/* A soft silver bloom, used behind the hero and section headings. */
+@utility glow-radial {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(200, 204, 210, 0.16) 0%,
+    rgba(138, 144, 153, 0.06) 40%,
+    transparent 70%
+  );
+}
+
+/* Film grain. Dark gradients band badly on cheap panels; 3% noise hides it. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hairline rules that fade at both ends. */
+.rule-x {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent
+  );
+}
+
+/* Same idea in brushed chrome. Unlike text-metal/bg-metal there's no
+   `background-size: 200%` — those oversize the ramp to give the shimmer
+   somewhere to travel, whereas here the full silver/white/grey ramp should span
+   the line's own width so the banding is what you actually see. The gradient's
+   135deg flattens to horizontal on a 1px-tall box. */
+.rule-metal {
+  height: 1px;
+  background-image: var(--metal-gradient);
+  opacity: 0.65;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+}
+
+/* ==========================================================================
+   Reduced motion — neutralise everything, keep all content reachable
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

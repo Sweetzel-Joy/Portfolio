@@ -1,0 +1,125 @@
+"use client";
+
+import { motion } from "motion/react";
+import { Lock } from "lucide-react";
+import { useRef } from "react";
+
+import { SectionHeading } from "@/components/sections/SectionHeading";
+import { SKILL_ICONS } from "@/components/sections/skill-icons";
+import { Badge } from "@/components/ui/badge";
+import { projects, type Project } from "@/data/resume";
+import { cn } from "@/lib/utils";
+
+/**
+ * Three per row from lg up. Sized for the list to grow into rather than for its
+ * current length — new write-ups slot in beside the existing cards untouched.
+ *
+ * max-w-6xl px-5 sm:px-8 is the same container the navbar and every other
+ * section uses, so the grid's outer edges sit directly under the nav's.
+ */
+export function Projects() {
+  return (
+    <section id="work" className="relative">
+      <div className="mx-auto max-w-6xl px-5 py-28 sm:px-8 sm:py-36">
+        <SectionHeading title="Projects" />
+
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ProjectCard({
+  project,
+  className,
+}: {
+  project: Project;
+  className?: string;
+}) {
+  const tiltRef = useRef<HTMLDivElement>(null);
+
+  /* Cursor-tracked 3D tilt, written straight to the DOM in the pointer handler
+     — routing a purely visual effect through React state would re-render the
+     card on every mousemove.
+     It lives on an inner node because the outer element's transform belongs to
+     Framer Motion's entrance animation; sharing one would make them fight. */
+  const onMove = (e: React.MouseEvent<HTMLElement>) => {
+    const el = tiltRef.current;
+    if (!el) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(1100px) rotateY(${px * 7}deg) rotateX(${-py * 7}deg)`;
+  };
+
+  const onLeave = () => {
+    const el = tiltRef.current;
+    if (el) el.style.transform = "";
+  };
+
+  return (
+    <motion.article
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      className={cn("group", className)}
+    >
+      <div
+        ref={tiltRef}
+        className="glass border-glow sheen flex h-full flex-col rounded-none p-5 transition-transform duration-300 ease-out sm:p-6"
+      >
+        {/* No screenshots exist — these are internal employer systems — so every
+            card shows the placeholder rather than a mix of images and gaps. */}
+        <div className="grid aspect-[4/3] place-items-center border border-white/8 bg-white/[0.02]">
+          <div className="text-center">
+            <Lock aria-hidden className="text-ember-400 mx-auto size-6" />
+            <p className="text-silver-500 mt-2 text-[11px] tracking-[0.2em] uppercase">
+              Private
+            </p>
+          </div>
+        </div>
+
+        <p className="text-ember-400 mt-5 text-[11px] font-semibold tracking-[0.2em] uppercase">
+          {project.category}
+        </p>
+
+        <div className="mt-3 flex flex-wrap gap-2">
+          {project.stack.map((tech) => {
+            const Icon = SKILL_ICONS[tech];
+
+            return (
+              <Badge
+                key={tech}
+                variant="outline"
+                className={cn(
+                  "text-silver-300 h-auto rounded-full border-white/10 bg-white/4 px-2.5 py-1 text-xs font-normal",
+                  // Badge's base sets [&>svg]:size-3!, a touch small beside the
+                  // label; the ! means only another important utility beats it.
+                  "[&>svg]:size-3.5!",
+                )}
+              >
+                {Icon && <Icon className="text-ember-400" />}
+                {tech}
+              </Badge>
+            );
+          })}
+        </div>
+
+        <h3 className="text-silver-50 font-display mt-4 text-lg font-semibold tracking-tight sm:text-xl">
+          {project.title}
+        </h3>
+
+        <p className="text-silver-400 mt-3 text-sm leading-relaxed">
+          {project.summary}
+        </p>
+      </div>
+    </motion.article>
+  );
+}
