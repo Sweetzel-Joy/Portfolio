@@ -336,11 +336,11 @@ export const projects: Project[] = [
     stack: ["HTML", "CSS", "PHP", "MSSQL", "MySQL"],
   },
   {
-    id: "insulation-checklist",
-    title: "Insulation Checklist",
+    id: "hardware-checklist",
+    title: "Hardware Checklist",
     summary:
-      "A procedural web-based checklist application that automatically retrieves plan specifications from MSSQL and stores them in MySQL, helping ensure zero mistakes and improving quality throughout the process.",
-    stack: ["Node.js", "Vuetify", "MSSQL", "MySQL"],
+      "A desktop application used to check items throughout the process and improve quality. Gathers necessary data from MSSQL and CSV files, calculates hardware quantities based on both automatic and manually inputted checklist values, and generates formatted PDF outputs. Stores records in MySQL for data retrieval, and inserts and updates data to the XPA system connected on the Japan side.",
+    stack: ["Lazarus Pascal", "MSSQL", "MySQL"],
   },
   /* One card again: Plan Changes Status and Exterior Changes System arrived
      with identical tags and descriptions, so they are named in one summary
@@ -370,11 +370,11 @@ export const projects: Project[] = [
     stack: ["HTML", "CSS", "PHP"],
   },
   {
-    id: "hardware-checklist",
-    title: "Hardware Checklist",
+    id: "insulation-checklist",
+    title: "Insulation Checklist",
     summary:
-      "A desktop application used to check items throughout the process and improve quality. Gathers necessary data from MSSQL and CSV files, calculates hardware quantities based on both automatic and manually inputted checklist values, and generates formatted PDF outputs. Stores records in MySQL for data retrieval, and inserts and updates data to the XPA system connected on the Japan side.",
-    stack: ["Lazarus Pascal", "MSSQL", "MySQL"],
+      "A procedural web-based checklist application that automatically retrieves plan specifications from MSSQL and stores them in MySQL, helping ensure zero mistakes and improving quality throughout the process.",
+    stack: ["Node.js", "Vuetify", "MSSQL", "MySQL"],
   },
   {
     id: "pdf-autosender",
@@ -396,6 +396,20 @@ export const projects: Project[] = [
     summary:
       "A VBA-automated tool that checks server status, accesses server folders directly, and downloads CSV data for reference.",
     stack: ["VBA"],
+  },
+  {
+    id: "attendance-monitoring",
+    title: "Attendance Monitoring",
+    summary:
+      "A web application used to file employee absences within a department, with leader approval workflows, log-time monitoring, and summary reports for attendance and overtime.",
+    stack: ["HTML", "CSS", "PHP"],
+  },
+  {
+    id: "department-masterlist",
+    title: "Department Masterlist",
+    summary:
+      "A web application for registering and managing department employee records, including personal information, assigned computer details, company information, and employment status.",
+    stack: ["HTML", "CSS", "PHP"],
   },
 ];
 

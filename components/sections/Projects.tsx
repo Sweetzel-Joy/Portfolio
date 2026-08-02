@@ -2,13 +2,17 @@
 
 import { motion } from "motion/react";
 import { Lock } from "lucide-react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
+import { scrollToSection } from "@/components/layout/SmoothScrollProvider";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { SKILL_ICONS } from "@/components/sections/skill-icons";
 import { Badge } from "@/components/ui/badge";
 import { projects, type Project } from "@/data/resume";
 import { cn } from "@/lib/utils";
+
+/** Two full rows at lg, so every reveal adds a clean set of three-wide rows. */
+const PAGE_SIZE = 6;
 
 /**
  * Three per row from lg up. Sized for the list to grow into rather than for its
@@ -18,16 +22,52 @@ import { cn } from "@/lib/utils";
  * section uses, so the grid's outer edges sit directly under the nav's.
  */
 export function Projects() {
+  const [shown, setShown] = useState(PAGE_SIZE);
+
+  const expandable = projects.length > PAGE_SIZE;
+  const allShown = shown >= projects.length;
+  const remaining = projects.length - shown;
+
+  const toggle = () => {
+    if (!allShown) {
+      setShown((n) => Math.min(n + PAGE_SIZE, projects.length));
+      return;
+    }
+
+    /* Collapsing drops ~2000px of page height. Without re-anchoring, the
+       viewport stays put and the reader lands in Contact with no sense that
+       anything closed. Reuses the navbar's smooth-scroll helper. */
+    setShown(PAGE_SIZE);
+    scrollToSection("#work");
+  };
+
   return (
     <section id="work" className="relative">
       <div className="mx-auto max-w-6xl px-5 py-28 sm:px-8 sm:py-36">
         <SectionHeading title="Projects" />
 
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
+          {projects.slice(0, shown).map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>
+
+        {expandable && (
+          <div className="mt-10 flex flex-col items-center gap-3">
+            <button
+              onClick={toggle}
+              className="border-ember-500 hover:bg-ember-500/10 rounded-none border px-6 py-3 text-sm font-medium text-white transition-colors duration-300"
+            >
+              {allShown ? "Show Less" : `Show More (${remaining} remaining)`}
+            </button>
+
+            {/* aria-live: without it the button's effect is silent — cards just
+                appear further down the page with nothing announced. */}
+            <p aria-live="polite" className="text-silver-500 text-xs">
+              Showing {shown} of {projects.length} projects
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );
