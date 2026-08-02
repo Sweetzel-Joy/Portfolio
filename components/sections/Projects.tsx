@@ -77,7 +77,10 @@ function ProjectCard({
       >
         {/* No screenshots exist — these are internal employer systems — so every
             card shows the placeholder rather than a mix of images and gaps. */}
-        <div className="grid aspect-[4/3] place-items-center border border-white/8 bg-white/[0.02]">
+        {/* 20/9 is 60% of the 4/3 it replaced: 4/3 gives 0.75w of height, and
+            0.6 x 0.75 = 0.45w, which reduces to 20:9. Kept as a ratio so the
+            box scales with the card at every breakpoint. */}
+        <div className="grid aspect-[20/9] place-items-center border border-white/8 bg-white/[0.02]">
           <div className="text-center">
             <Lock aria-hidden className="text-ember-400 mx-auto size-6" />
             <p className="text-silver-500 mt-2 text-[11px] tracking-[0.2em] uppercase">
@@ -86,10 +89,14 @@ function ProjectCard({
           </div>
         </div>
 
-        <p className="text-ember-400 mt-5 text-[11px] font-semibold tracking-[0.2em] uppercase">
-          {project.category}
-        </p>
+        {/* mt-5 is the gap below the preview box and belongs to whichever
+            element leads — the title, since it comes first. */}
+        <h3 className="text-silver-50 font-display mt-5 text-lg font-semibold tracking-tight sm:text-xl">
+          {project.title}
+        </h3>
 
+        {/* mt-3 keeps the badges tight to the title they describe, and matches
+            the summary below for an even rhythm under the heading. */}
         <div className="mt-3 flex flex-wrap gap-2">
           {project.stack.map((tech) => {
             const Icon = SKILL_ICONS[tech];
@@ -111,10 +118,6 @@ function ProjectCard({
             );
           })}
         </div>
-
-        <h3 className="text-silver-50 font-display mt-4 text-lg font-semibold tracking-tight sm:text-xl">
-          {project.title}
-        </h3>
 
         <p className="text-silver-400 mt-3 text-sm leading-relaxed">
           {project.summary}

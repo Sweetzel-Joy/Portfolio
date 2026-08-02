@@ -271,8 +271,6 @@ export const skillGroups: SkillGroup[] = [
 export type Project = {
   id: string;
   title: string;
-  /** The card's eyebrow, above the stack badges. */
-  category: string;
   summary: string;
   /** Spellings must match SKILL_ICONS keys or the badge renders without a mark. */
   stack: string[];
@@ -287,26 +285,117 @@ export const projects: Project[] = [
   {
     id: "ps5-data-management",
     title: "PS5 Data Management",
-    category: "Internal Web Platform",
     summary:
-      "A web-based platform for managing PS5 data across departments, built with a Vuetify front end and a Node.js service layer backed by CouchDB. Supports uploading and downloading of process data, with searchable records and history tracked per plan.",
+      "A internal web-based platform for managing PS5 data across departments. Supports uploading and downloading of process data, with searchable records and history tracked per plan.",
     stack: ["Vuetify", "Node.js", "CouchDB", "JavaScript"],
   },
   {
     id: "pcd-plan-reference",
     title: "PCD Plan Reference",
-    category: "Data Aggregation",
     summary:
-      "A web application built with Vuetify and Node.js that automatically aggregates plan information and reference data from MSSQL, MySQL, external APIs, and CSV files — consolidating scattered sources into a single reference used across teams.",
+      "A web application that automatically aggregates plan information and reference data from MSSQL, MySQL, external APIs, and CSV files — consolidating scattered sources into a single reference used across teams.",
     stack: ["Vuetify", "Node.js", "MSSQL", "MySQL"],
   },
   {
     id: "panel-measurement-sheet",
     title: "Panel Measurement Sheet",
-    category: "Document Generation",
     summary:
-      "A web application built with Vue.js and Node.js that automatically extracts panel size information from CSV files and generates formatted PDF outputs for factory reference.",
+      "A web application that automatically extracts panel size information from CSV files and generates formatted PDF outputs for factory reference.",
     stack: ["Vue.js", "Node.js", "CSV", "PDF"],
+  },
+  {
+    id: "plan-sending-compiler",
+    title: "Plan Sending Compiler",
+    summary:
+      "A web application that receives plan data from an API and retrieves corresponding PDF files from multiple file servers, compiling them into a single consolidated PDF for factory use, with records saved in database for tracking and reference",
+    stack: ["Vue.js", "Node.js", "CouchDB"],
+  },
+  {
+    id: "optimik-data-extraction",
+    title: "Optimik Data Extraction",
+    summary:
+      "A web application built to extract data from CSV files and reformat it into the structure required by the Optimik system.",
+    stack: ["Node.js", "Vuetify", "CSV"],
+  },
+  {
+    id: "wall-panel-reference",
+    title: "Wall Panel Reference",
+    summary:
+      "A web application built to gather essential panel reference data — including panel numbers and locations — from CSV files and generate formatted PDF outputs for factory reference.",
+    stack: ["Node.js", "Vuetify", "CSV", "PDF"],
+  },
+
+  /* One card, not seven: the same application deployed per product area, with
+     identical tags and description each time. Seven near-identical cards read
+     as padding; naming the deployments in one summary shows the same scope. */
+  {
+    id: "plan-monitoring-systems",
+    title: "Plan Monitoring Systems",
+    summary:
+      "Nine deployments of one plan monitoring platform — Wall & Insulation , Ceiling & Roof, Tile & Siding, Nobuchi & Uke, Plan Sending, i-cube Data Encoding, Wire Route, Solar, Nail Estimation and Cut Detail. Each retrieves plans via API and automatically syncs plan information from MSSQL using a batch file, storing records in MySQL. Enables scheduling and assignment of plans to staff, with status tracking for productivity monitoring, and sends email notifications to the factory for special-case plans.",
+    stack: ["HTML", "CSS", "PHP", "MSSQL", "MySQL"],
+  },
+  {
+    id: "insulation-checklist",
+    title: "Insulation Checklist",
+    summary:
+      "A procedural web-based checklist application that automatically retrieves plan specifications from MSSQL and stores them in MySQL, helping ensure zero mistakes and improving quality throughout the process.",
+    stack: ["Node.js", "Vuetify", "MSSQL", "MySQL"],
+  },
+  /* One card again: Plan Changes Status and Exterior Changes System arrived
+     with identical tags and descriptions, so they are named in one summary
+     rather than shown as two cards of the same paragraph. */
+  {
+    id: "change-tracking-systems",
+    title: "Changes Tracking Systems",
+    summary:
+      "Two deployments — i-cube Plan Changes Status and Exterior Changes System — of a centralized web application used by two companies to monitor changes, sending email notifications to request status updates from the factory while enabling upload and download of updated PDF plans. Tracks the reason for each change and automatically links to the Centralized Mistake Management system when a change is due to a mistake.",
+    stack: ["HTML", "CSS", "PHP"],
+  },
+
+  /* One card again: Kafun Jet Fan, Shitaji Unit and CSB Argon share a
+     description and tag set, so they are named in one summary. */
+  {
+    id: "process-reference-systems",
+    title: "Process Reference Systems",
+    summary:
+      "Three deployments — Kafun Jet Fan, Shitaji Unit, and CSB Argon. Each is a web application that gathers data from MSSQL and CSV files, providing production teams with a centralized reference for their process workflow.",
+    stack: ["HTML", "CSS", "PHP", "MSSQL", "CSV"],
+  },
+  {
+    id: "nail-estimation-system",
+    title: "Nail Estimation System",
+    summary:
+      "A web application that calculates and estimates hardware quantities — including nails and glue — for orders.",
+    stack: ["HTML", "CSS", "PHP"],
+  },
+  {
+    id: "hardware-checklist",
+    title: "Hardware Checklist",
+    summary:
+      "A desktop application used to check items throughout the process and improve quality. Gathers necessary data from MSSQL and CSV files, calculates hardware quantities based on both automatic and manually inputted checklist values, and generates formatted PDF outputs. Stores records in MySQL for data retrieval, and inserts and updates data to the XPA system connected on the Japan side.",
+    stack: ["Lazarus Pascal", "MSSQL", "MySQL"],
+  },
+  {
+    id: "pdf-autosender",
+    title: "PDF Autosender",
+    summary:
+      "An automation script that sends PDF files to different server destinations, automatically creating category-based folders for organized file distribution.",
+    stack: ["VBScript"],
+  },
+  {
+    id: "special-plan-excel-automation",
+    title: "Special Plan Excel Automation",
+    summary:
+      "An Excel spreadsheet automated with VBA macros to process and manage plan data.",
+    stack: ["Visual Basic"],
+  },
+  {
+    id: "tse-reference",
+    title: "TSE Reference",
+    summary:
+      "A VBA-automated tool that checks server status, accesses server folders directly, and downloads CSV data for reference.",
+    stack: ["VBA"],
   },
 ];
 
