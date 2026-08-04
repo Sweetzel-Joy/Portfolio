@@ -144,7 +144,7 @@ function FilterPill({
       onClick={onSelect}
       aria-pressed={active}
       className={cn(
-        "rounded-none border px-4 py-2 text-sm transition-colors duration-300",
+        "rounded-none border px-3 py-1.5 text-xs transition-colors duration-300",
         active
           ? // The filled primary treatment, same as the hero's View Projects.
             "border-ember-500 bg-ember-500 font-medium text-white"
@@ -155,7 +155,7 @@ function FilterPill({
       {/* Dimmer, so the number reads as secondary to the label it qualifies.
           On the filled pill it borrows the text colour at reduced alpha —
           text-silver-500 would go muddy against ember. */}
-      <span className={cn("ml-1.5", active ? "text-white/70" : "text-silver-500")}>
+      <span className={cn("ml-1", active ? "text-white/70" : "text-silver-500")}>
         ({count})
       </span>
     </button>
