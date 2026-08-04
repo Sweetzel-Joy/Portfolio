@@ -6,8 +6,8 @@ import { useEffect, type RefObject } from "react";
 /**
  * An outlined `</>` drifting behind the hero copy, set as one glyph.
  *
- * Sits at z-[1]: above the three.js canvas (z-0), below the copy grid, scroll
- * cue and TechStrip (z-10/z-20). `pointer-events-none` is load-bearing — the
+ * Sits at z-[1]: the hero's backmost layer, below the copy grid, scroll cue and
+ * TechStrip (z-10/z-20). `pointer-events-none` is load-bearing — the
  * layer spans the whole hero, so without it every CTA and nav click in that
  * area would land here instead.
  *

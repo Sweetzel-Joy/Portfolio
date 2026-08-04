@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "motion/react";
-import dynamic from "next/dynamic";
 import { ArrowDown } from "lucide-react";
 import { useRef } from "react";
 
@@ -10,21 +9,13 @@ import { TextReveal } from "@/components/motion/TextReveal";
 import { HeroChevrons } from "@/components/sections/HeroChevrons";
 import { ProfilePortrait } from "@/components/sections/ProfilePortrait";
 import { TechStrip } from "@/components/sections/TechStrip";
-import { SceneFallback } from "@/components/three/SceneFallback";
 import { profile } from "@/data/resume";
-
-/* ssr:false keeps three.js out of the server bundle entirely. The CSS fallback
-   renders during load so the hero is never a blank rectangle. */
-const HeroScene = dynamic(
-  () => import("@/components/three/HeroScene").then((m) => m.HeroScene),
-  { ssr: false, loading: () => <SceneFallback /> },
-);
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
 
-  // Content drifts up and fades as the hero leaves — the 3D layer stays put,
-  // so the two planes separate and the section gains depth on scroll.
+  // Content drifts up and fades as the hero leaves, against a background that
+  // holds still — the section gains depth on scroll without a second layer.
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -47,15 +38,8 @@ export function Hero() {
       // preference. pb clears the TechStrip band, taller on phones where it wraps.
       className="relative flex min-h-[100svh] items-start overflow-hidden pt-40 pb-28 sm:pb-24"
     >
-      {/* z-0, not -z-10: a negative z-index would place the canvas behind the
-          body's opaque background and it would never be visible. */}
-      <div className="absolute inset-0 z-0">
-        <HeroScene />
-      </div>
-
-      {/* z-[1]: above the canvas, below every piece of content. Takes the
-          section ref because a pointer-events-none layer cannot track the
-          cursor itself. */}
+      {/* z-[1]: behind every piece of content. Takes the section ref because a
+          pointer-events-none layer cannot track the cursor itself. */}
       <HeroChevrons containerRef={ref} />
 
       <motion.div
