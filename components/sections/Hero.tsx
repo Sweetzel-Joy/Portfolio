@@ -38,9 +38,8 @@ export function Hero() {
       // preference. pb clears the TechStrip band, taller on phones where it wraps.
       className="relative flex min-h-[100svh] items-start overflow-hidden pt-40 pb-28 sm:pb-24"
     >
-      {/* z-[1]: behind every piece of content. Takes the section ref because a
-          pointer-events-none layer cannot track the cursor itself. */}
-      <HeroChevrons containerRef={ref} />
+      {/* z-[1]: behind every piece of content. */}
+      <HeroChevrons />
 
       <motion.div
         style={{ y, opacity }}
