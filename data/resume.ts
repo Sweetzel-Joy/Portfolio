@@ -413,6 +413,26 @@ export const projects: Project[] = [
   },
 ];
 
+/**
+ * Stack tags offered as filters above the Projects grid, in display order —
+ * descending by match count, so the two substantial filters lead and the
+ * one-offs trail.
+ *
+ * Each string must appear verbatim in at least one project's `stack`; the row
+ * skips any tag matching nothing rather than rendering a dead "(0)" pill.
+ *
+ * These six partition the list exactly — 7 + 6 + 1 + 1 + 1 + 1 = 17 — so no
+ * project is reachable only through "All".
+ */
+export const projectFilters = [
+  "Node.js",
+  "PHP",
+  "Lazarus Pascal",
+  "VBA",
+  "VBScript",
+  "Visual Basic",
+] as const;
+
 export const navItems = [
   // #hero is the same target the SR logo scrolls to, so both routes behave alike.
   { label: "Home", href: "#hero" },

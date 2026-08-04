@@ -2,13 +2,13 @@
 
 import { motion } from "motion/react";
 import { Lock } from "lucide-react";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import { scrollToSection } from "@/components/layout/SmoothScrollProvider";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { SKILL_ICONS } from "@/components/sections/skill-icons";
 import { Badge } from "@/components/ui/badge";
-import { projects, type Project } from "@/data/resume";
+import { projectFilters, projects, type Project } from "@/data/resume";
 import { cn } from "@/lib/utils";
 
 /** Two full rows at lg, so every reveal adds a clean set of three-wide rows. */
@@ -23,14 +23,38 @@ const PAGE_SIZE = 6;
  */
 export function Projects() {
   const [shown, setShown] = useState(PAGE_SIZE);
+  // null is All — a sentinel string would have to be kept in sync with a label.
+  const [active, setActive] = useState<string | null>(null);
 
-  const expandable = projects.length > PAGE_SIZE;
-  const allShown = shown >= projects.length;
-  const remaining = projects.length - shown;
+  /* Derived from the data, never hardcoded, so the numbers cannot drift out of
+     step with the list. Empty deps: both are module-level constants. */
+  const counts = useMemo(
+    () =>
+      projectFilters.map((tag) => ({
+        tag,
+        count: projects.filter((p) => p.stack.includes(tag)).length,
+      })),
+    [],
+  );
+
+  const filtered = active
+    ? projects.filter((p) => p.stack.includes(active))
+    : projects;
+
+  const expandable = filtered.length > PAGE_SIZE;
+  const allShown = shown >= filtered.length;
+  const remaining = filtered.length - shown;
+
+  /* Back to the first page on every filter change, so Show More reveals the
+     rest of *that* filter rather than resuming a count from the old list. */
+  const select = (tag: string | null) => {
+    setActive(tag);
+    setShown(PAGE_SIZE);
+  };
 
   const toggle = () => {
     if (!allShown) {
-      setShown((n) => Math.min(n + PAGE_SIZE, projects.length));
+      setShown((n) => Math.min(n + PAGE_SIZE, filtered.length));
       return;
     }
 
@@ -46,8 +70,37 @@ export function Projects() {
       <div className="mx-auto max-w-6xl px-5 py-28 sm:px-8 sm:py-36">
         <SectionHeading title="Projects" />
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.slice(0, shown).map((project) => (
+        {/* role="group" rather than a toolbar or radiogroup: these are ordinary
+            toggle buttons, and aria-pressed already reports which one is on. */}
+        <div
+          role="group"
+          aria-label="Filter projects by technology"
+          className="mt-8 flex flex-wrap gap-2"
+        >
+          <FilterPill
+            label="All"
+            count={projects.length}
+            active={active === null}
+            onSelect={() => select(null)}
+          />
+
+          {/* A tag matching nothing is skipped, so an edit to the stacks retires
+              its pill instead of leaving a dead "(0)" behind. */}
+          {counts
+            .filter(({ count }) => count > 0)
+            .map(({ tag, count }) => (
+              <FilterPill
+                key={tag}
+                label={tag}
+                count={count}
+                active={active === tag}
+                onSelect={() => select(tag)}
+              />
+            ))}
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.slice(0, shown).map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>
@@ -64,12 +117,48 @@ export function Projects() {
             {/* aria-live: without it the button's effect is silent — cards just
                 appear further down the page with nothing announced. */}
             <p aria-live="polite" className="text-silver-500 text-xs">
-              Showing {shown} of {projects.length} projects
+              Showing {Math.min(shown, filtered.length)} of {filtered.length}{" "}
+              projects
             </p>
           </div>
         )}
       </div>
     </section>
+  );
+}
+
+function FilterPill({
+  label,
+  count,
+  active,
+  onSelect,
+}: {
+  label: string;
+  count: number;
+  active: boolean;
+  onSelect: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-pressed={active}
+      className={cn(
+        "rounded-none border px-4 py-2 text-sm transition-colors duration-300",
+        active
+          ? // The filled primary treatment, same as the hero's View Projects.
+            "border-ember-500 bg-ember-500 font-medium text-white"
+          : "text-silver-300 hover:text-silver-50 border-white/10 bg-white/4 hover:bg-white/10",
+      )}
+    >
+      {label}
+      {/* Dimmer, so the number reads as secondary to the label it qualifies.
+          On the filled pill it borrows the text colour at reduced alpha —
+          text-silver-500 would go muddy against ember. */}
+      <span className={cn("ml-1.5", active ? "text-white/70" : "text-silver-500")}>
+        ({count})
+      </span>
+    </button>
   );
 }
 
