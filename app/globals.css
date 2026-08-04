@@ -159,6 +159,15 @@
     overflow-x: hidden;
   }
 
+  /* Tailwind v4's Preflight leaves buttons on the UA default arrow, unlike v3 —
+     so without this every button on the site looks unclickable. Kept in the base
+     layer so future buttons inherit it and any `cursor-*` utility still wins.
+     :disabled is excluded, so an inert control doesn't advertise itself. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
   ::selection {
     background: rgba(245, 245, 247, 0.85);
     color: #0a0a0a;
