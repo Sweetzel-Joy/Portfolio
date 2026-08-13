@@ -274,6 +274,18 @@ export type Project = {
   summary: string;
   /** Spellings must match SKILL_ICONS keys or the badge renders without a mark. */
   stack: string[];
+  /**
+   * Public address, for the work that has one. A card with a `url` swaps the
+   * Private placeholder for a live link; the employer systems have none, which
+   * is why this is optional rather than an empty string.
+   */
+  url?: string;
+  /**
+   * Path under `public/` to a screenshot, for the work that can show one. Fills
+   * the card's preview box behind the label. Optional for the same reason as
+   * `url`: the internal systems have nothing shareable to show.
+   */
+  image?: string;
 };
 
 /**
@@ -282,6 +294,15 @@ export type Project = {
  * because none of this work has a public screenshot.
  */
 export const projects: Project[] = [
+  {
+    id: "angeles-venue",
+    title: "Angeles Venue",
+    summary:
+      "An event venue booking website — offering a space for weddings, birthdays, and other celebrations, with package pricing and an inquiry form.",
+    stack: ["React", "Vuetify"],
+    url: "https://angeles-venue.vercel.app/",
+    image: "/projects/angeles-venue.jpg",
+  },
   {
     id: "ps5-data-management",
     title: "PS5 Data Management",
@@ -421,10 +442,11 @@ export const projects: Project[] = [
  * Each string must appear verbatim in at least one project's `stack`; the row
  * skips any tag matching nothing rather than rendering a dead "(0)" pill.
  *
- * These six partition the list exactly — 7 + 6 + 1 + 1 + 1 + 1 = 17 — so no
- * project is reachable only through "All".
+ * These seven partition the list exactly — 1 + 7 + 6 + 1 + 1 + 1 + 1 = 18 — so
+ * no project is reachable only through "All".
  */
 export const projectFilters = [
+  "React",
   "Node.js",
   "PHP",
   "Lazarus Pascal",

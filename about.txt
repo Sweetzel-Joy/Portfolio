@@ -1,0 +1,7 @@
+A personal portfolio site presenting a professional bio, skill breakdown, work history, and 17 project write-ups. Projects can be filtered by technology and reveal six at a time rather than all at once. Built as a statically prerendered single page with smooth scrolling, scroll-linked animation, and a downloadable CV, with all content driven from a single data file so copy changes never touch component code.
+
+
+Next.js	16.2.12	App Router, Turbopack, static prerender
+React	19.2.4	UI
+TypeScript	5.x	Types throughout
+Tailwind CSS	v4	Styling, via @tailwindcss/postcss
