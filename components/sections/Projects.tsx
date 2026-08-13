@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Lock } from "lucide-react";
+import Image from "next/image";
+import { ExternalLink, Lock } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 
 import { scrollToSection } from "@/components/layout/SmoothScrollProvider";
@@ -162,6 +163,14 @@ function FilterPill({
   );
 }
 
+/* Shared by both preview states so the live and private cards are the same
+   shape to the pixel.
+   20/9 is 60% of the 4/3 it replaced: 4/3 gives 0.75w of height, and
+   0.6 x 0.75 = 0.45w, which reduces to 20:9. Kept as a ratio so the box scales
+   with the card at every breakpoint. */
+const PREVIEW_BOX =
+  "grid aspect-[20/9] place-items-center border border-white/8 bg-white/[0.02]";
+
 function ProjectCard({
   project,
   className,
@@ -204,19 +213,64 @@ function ProjectCard({
         ref={tiltRef}
         className="glass border-glow sheen flex h-full flex-col rounded-none p-5 transition-transform duration-300 ease-out sm:p-6"
       >
-        {/* No screenshots exist — these are internal employer systems — so every
-            card shows the placeholder rather than a mix of images and gaps. */}
-        {/* 20/9 is 60% of the 4/3 it replaced: 4/3 gives 0.75w of height, and
-            0.6 x 0.75 = 0.45w, which reduces to 20:9. Kept as a ratio so the
-            box scales with the card at every breakpoint. */}
-        <div className="grid aspect-[20/9] place-items-center border border-white/8 bg-white/[0.02]">
-          <div className="text-center">
-            <Lock aria-hidden className="text-ember-400 mx-auto size-6" />
-            <p className="text-silver-500 mt-2 text-[11px] tracking-[0.2em] uppercase">
-              Private
-            </p>
+        {/* Most of this work is internal employer systems with no public
+            address and no shareable screenshot, so those cards show the Private
+            placeholder. A project with a `url` gets a live link in the same box
+            instead — same shape either way, so the grid stays even. */}
+        {project.url ? (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            // Named group: the card's outer element already claims the plain
+            // `group`, so an unnamed one here would be ambiguous.
+            className={cn(
+              PREVIEW_BOX,
+              "group/live hover:border-ember-500/50 relative overflow-hidden transition-colors duration-300",
+              // Only tint the empty box; with a screenshot behind it, the
+              // scrim below does this job instead.
+              !project.image && "hover:bg-white/[0.04]",
+            )}
+          >
+            {project.image && (
+              <>
+                {/* alt="" — the link's own text already names the destination,
+                    so announcing the screenshot too would just be noise. */}
+                <Image
+                  src={project.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 90vw"
+                  className="object-cover transition-transform duration-500 group-hover/live:scale-105"
+                />
+                {/* The label has to stay legible over an arbitrary photo, so it
+                    gets a scrim rather than trusting the image to be dark. It
+                    lifts on hover, which is what reveals the shot properly. */}
+                <div className="bg-void/55 group-hover/live:bg-void/20 absolute inset-0 transition-colors duration-300" />
+              </>
+            )}
+
+            {/* relative: sits above the image and scrim, both absolute. */}
+            <div className="relative text-center">
+              <ExternalLink
+                aria-hidden
+                className="text-ember-400 mx-auto size-6"
+              />
+              <p className="text-silver-400 group-hover/live:text-silver-50 mt-2 text-[11px] tracking-[0.2em] uppercase transition-colors duration-300">
+                View Live Site
+              </p>
+            </div>
+          </a>
+        ) : (
+          <div className={PREVIEW_BOX}>
+            <div className="text-center">
+              <Lock aria-hidden className="text-ember-400 mx-auto size-6" />
+              <p className="text-silver-500 mt-2 text-[11px] tracking-[0.2em] uppercase">
+                Private
+              </p>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* mt-5 is the gap below the preview box and belongs to whichever
             element leads — the title, since it comes first. */}
