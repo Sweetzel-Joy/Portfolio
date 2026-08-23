@@ -42,7 +42,7 @@ export const aboutParagraphs = [
 
 /** The lead paragraph under the Contact heading. */
 export const contactIntro =
-  "I'm always looking for opportunities to share what I know and learn from others beyond my current role. I'm open to connecting, collaborating, and exploring new challenges that help me grow and take the next step in my career.";
+  "I'm always looking for opportunities to share what I know, learn from others, and grow beyond my current role. Let's connect and see what we can build together";
 
 /** Sits directly above the channel cards — hence "below". */
 export const contactChannelsLead =
